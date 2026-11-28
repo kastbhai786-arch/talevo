@@ -1,7 +1,7 @@
 {
   "image": "mcr.microsoft.com/devcontainers/python:3.12",
   "hostRequirements": { "cpus": 2, "memory": "8gb" },
-  "postCreateCommand": "python -m zipfile -e talevo.zip . && sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg && pip install --no-cache-dir -r talevo/requirements.txt",
+  "postCreateCommand": "pip install -q gdown && gdown 1Q75ns4LaRRTAymBTp99VklbDLbBHLLez -O talevo.zip && python -m zipfile -e talevo.zip . && sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg && pip install --no-cache-dir -r talevo/requirements.txt",
   "postStartCommand": "cd talevo && setsid nohup env HOST=0.0.0.0 PORT=8000 python run.py > /tmp/talevo.log 2>&1 &",
   "forwardPorts": [8000],
   "portsAttributes": { "8000": { "label": "Talevo website" } }
